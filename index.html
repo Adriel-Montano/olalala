@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dame mi dólar</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 400px;
+    animation: aparecer 1s ease-in-out;
+}
+
+@keyframes aparecer {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    color: #333;
+    font-size: clamp(18px, 5vw, 24px);
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+    height: 60px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#si {
+    background: #28a745;
+    color: white;
+}
+
+#no {
+    background: #dc3545;
+    color: white;
+    position: absolute;
+    left: 55%;
+    top: 0;
+}
+
+#mensaje {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #2575fc;
+    display: none;
+    animation: brillar 1s infinite alternate;
+}
+
+@keyframes brillar {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+}
+
+/* Para pantallas muy pequeñas */
+@media (max-width: 400px) {
+    .buttons {
+        height: 70px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Dame mi dólar de mis páginas</h1>
+
+    <div class="buttons">
+        <button id="si">Sí</button>
+        <button id="no">No</button>
+    </div>
+
+    <p id="mensaje">Ok, mañana ANDREA KAJFKLAFL 😄</p>
+</div>
+
+<script>
+const botonNo = document.getElementById("no");
+const botonSi = document.getElementById("si");
+const mensaje = document.getElementById("mensaje");
+
+function moverBotonNo() {
+    const container = document.querySelector(".container");
+    const maxX = container.clientWidth - 100;
+    const maxY = 60;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+}
+
+// Se mueve SOLO cuando intentas tocarlo
+botonNo.addEventListener("mouseover", moverBotonNo);
+botonNo.addEventListener("touchstart", moverBotonNo);
+
+// Cuando presionan Sí
+botonSi.addEventListener("click", () => {
+    mensaje.style.display = "block";
+});
+</script>
+
+</body>
+</html>
